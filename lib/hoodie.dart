@@ -54,15 +54,17 @@ class _Fabric extends StatelessWidget {
   final View view;
   final Color tint;
   final Color strings;
+  // The print sits on the fleece, under the drawstrings.
   @override
   Widget build(BuildContext context) {
     final fabric = ColorFiltered(
       colorFilter: tintFilter(tint),
       child: Image.asset(_asset(view, 'fabric'), fit: BoxFit.fill, gaplessPlayback: true),
     );
-    if (view != View.front) return fabric;
+    if (view != View.front) return Stack(fit: StackFit.expand, children: [fabric, _Print(view, tint)]);
     return Stack(fit: StackFit.expand, children: [
       fabric,
+      _Print(view, tint),
       ColorFiltered(
         colorFilter: tintFilter(strings),
         child: Image.asset('assets/img/front_strings.webp', fit: BoxFit.fill, gaplessPlayback: true),
@@ -252,7 +254,6 @@ class HoodieArt extends StatelessWidget {
           ),
         ),
       fabric,
-      _Print(v, dyeFrom != null && dyeProgress < 0.55 ? _fabric(dyeFrom) : _fabric(to)),
       Image.asset(_asset(v, 'hanger'), fit: BoxFit.fill, gaplessPlayback: true),
     ]);
     if (v == View.sideBack) layer = Transform.flip(flipX: true, child: layer);
