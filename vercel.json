@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "bash tool/vercel-install.sh",
+  "buildCommand": "flutter/bin/flutter build web --release --no-wasm-dry-run",
+  "outputDirectory": "build/web",
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
