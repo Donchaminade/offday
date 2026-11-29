@@ -1,30 +1,20 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:offday/main.dart';
+import 'package:offday/data.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('ten pieces, four sizes, four dyes', () {
+    expect(pieces.length, 10);
+    expect(pieces[1].title, 'Heather Hoodie');
+    expect(pieces[1].priceLabel, r'$79.00');
+    expect(sizes.map((s) => s.label).toList(), ['S', 'M', 'L', 'XL']);
+    expect(dyes.map((d) => d.name).toList(), ['Original', 'Cobalt', 'Tangerine', 'Pink']);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('bag merges identical lines', () {
+    final b = Bag();
+    b.add(pieces[1], dyes[2], sizes[3]);
+    b.add(pieces[1], dyes[2], sizes[3]);
+    expect(b.count, 2);
+    expect(b.total, 158);
   });
 }
