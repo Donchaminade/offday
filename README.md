@@ -8,6 +8,7 @@ On touche une pièce, elle pivote. On la touche encore, la fiche produit s'ouvre
 [![Démo en ligne](https://img.shields.io/badge/Démo-offday--flutter.vercel.app-1B1A18?style=for-the-badge&logo=vercel)](https://offday-flutter.vercel.app)
 ![Flutter](https://img.shields.io/badge/Flutter-3.38-02569B?logo=flutter)
 ![Web · Android · iOS](https://img.shields.io/badge/Web%20·%20Android%20·%20iOS-F5F0E9)
+[![APK Android](https://img.shields.io/badge/Android-APK-1B1A18?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Donchaminade/offday/releases/latest)
 ![Licence MIT](https://img.shields.io/badge/licence-MIT-B59A6A)
 
 <img src="screenshots/demo.gif" alt="Démo animée" width="300"/>
@@ -22,11 +23,13 @@ Si ce projet t'inspire ou t'aide, **laisse une ⭐ sur le dépôt** et **forke-l
 
 ## Aperçu
 
-| Le portant | Une pièce retournée | Fiche produit | Teinture en vague |
+| Le portant | Premier toucher : elle pivote | Regarder de plus près | Fiche produit |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/01-portant.png" width="200"/> | <img src="screenshots/02-piece-retournee.png" width="200"/> | <img src="screenshots/03-fiche-produit.png" width="200"/> | <img src="screenshots/04-teinture-cobalt.png" width="200"/> |
-| **Tangerine, taille XL** | **Vue de dos** | **Ajout au panier** | **Panier** |
-| <img src="screenshots/05-tangerine-xl.png" width="200"/> | <img src="screenshots/06-dos.png" width="200"/> | <img src="screenshots/07-ajout-au-panier.png" width="200"/> | <img src="screenshots/08-panier.png" width="200"/> |
+| <img src="screenshots/01-portant.png" width="200"/> | <img src="screenshots/02-piece-retournee.png" width="200"/> | <img src="screenshots/03-regarder-de-plus-pres.png" width="200"/> | <img src="screenshots/04-fiche-produit.png" width="200"/> |
+| **Teinture en vague (Cobalt)** | **Vue de dos (Tangerine, XL)** | **Adding...** | **Added to bag** |
+| <img src="screenshots/05-teinture-cobalt.png" width="200"/> | <img src="screenshots/06-dos.png" width="200"/> | <img src="screenshots/07-adding.png" width="200"/> | <img src="screenshots/08-added-to-bag.png" width="200"/> |
+| **Panier** | **Recherche** | **Petit écran 390 × 664** | |
+| <img src="screenshots/09-panier.png" width="200"/> | <img src="screenshots/10-recherche.png" width="200"/> | <img src="screenshots/11-fiche-390x664.png" width="200"/> | |
 
 Captures en 390 × 844 (@2x). Vidéos de démo : [`video/offday-1920x1080.mp4`](video/offday-1920x1080.mp4) (16:9) et [`video/offday-1080x1920.mp4`](video/offday-1080x1920.mp4) (9:16).
 
@@ -78,6 +81,10 @@ lib/
 assets/img/      calques du sweat (webp)
 assets_src/      photos sources et script de détourage
 ```
+
+## Installer sur Android
+
+L'APK est dans la [dernière Release](https://github.com/Donchaminade/offday/releases/latest) (`Offday-v1.0.0.apk`). Sur le téléphone, autorise l'installation depuis cette source, puis ouvre le fichier.
 
 ## Lancer le projet
 
