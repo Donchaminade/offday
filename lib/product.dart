@@ -90,7 +90,8 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
           final w = c.maxWidth, h = c.maxHeight;
           final top = MediaQuery.paddingOf(context).top;
           final bottomPad = MediaQuery.paddingOf(context).bottom;
-          const below = 418.0;
+          final k = h < 720 ? 0.55 : 1.0;
+          final below = 418.0 - 128 * (1 - k);
           final lineY = top + 62;
           final avail = h - lineY - below - bottomPad;
           final scrolls = avail < 230;
@@ -153,13 +154,13 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
                   padding: const EdgeInsets.symmetric(horizontal: 22),
                   child: Column(children: [
                     fadeUp(0.40, Text('${p.number.toString().padLeft(2, '0')}  /  ${pieces.length}', style: caps(10, ls: 1.6))),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10 * k),
                     fadeUp(0.45, FittedBox(child: Text(p.title, style: serif(40, h: 1.0, ls: -0.6)))),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10 * k),
                     fadeUp(0.5, Text(p.priceLabel, style: sans(15, color: const Color(0xFF55524D)))),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14 * k),
                     fadeUp(0.52, _Pager(back: _turnCtl.value - 1)),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10 * k),
                     fadeUp(
                         0.54,
                         Tap(
@@ -172,7 +173,7 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
                                 style: sans(11.5, color: const Color(0xFF55524D))),
                           ]),
                         )),
-                    const SizedBox(height: 26),
+                    SizedBox(height: 26 * k),
                     fadeUp(
                         0.58,
                         Row(children: [
@@ -181,16 +182,16 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
                           Text('Chest ${sizes[size].chest} cm · Length ${sizes[size].length} cm',
                               style: sans(11, color: const Color(0xFF6D6963))),
                         ])),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10 * k),
                     fadeUp(0.6, _SizePicker(key: sizeKey, selected: size, onPick: setSize)),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16 * k),
                     fadeUp(0.64, _AddButton(key: addKey, state: add, onTap: addToBag)),
-                    const SizedBox(height: 18),
+                    SizedBox(height: 18 * k),
                     fadeUp(
                         0.68,
                         Column(children: [
                           Container(height: 1, color: const Color(0xFFE6E0D7)),
-                          const SizedBox(height: 14),
+                          SizedBox(height: 14 * k),
                           Text('Heavyweight 480gsm brushed fleece. Dropped shoulder, oversized fit, ribbed cuffs and hem.',
                               textAlign: TextAlign.center, style: sans(11.5, color: Pal.faint, h: 1.6)),
                         ])),
