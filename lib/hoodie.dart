@@ -46,7 +46,7 @@ String _asset(View v, String layer) {
   return 'assets/img/${n}_$layer.webp';
 }
 
-bool _isLight(Color c) => (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) > 0.42;
+bool _isLight(Color c) => (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) > 0.30;
 
 /// One garment, one view, one colour (no hanger, no shadow).
 class _Fabric extends StatelessWidget {
@@ -119,7 +119,7 @@ class _Print extends StatelessWidget {
                 const FlutterLogo(size: 40),
                 const SizedBox(width: 6),
                 Text('Flutter',
-                    style: TextStyle(
+                    style: TextStyle(decoration: TextDecoration.none, 
                         fontFamily: 'Inter', fontSize: 40, fontWeight: FontWeight.w600, color: ink, letterSpacing: -0.6, height: 1)),
               ]),
             ),
@@ -142,11 +142,11 @@ class _Print extends StatelessWidget {
                   height: 120,
                   decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: ink, width: 2.4)),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text('EST. 2026', style: TextStyle(fontFamily: 'Inter', fontSize: 7, letterSpacing: 2.2, color: ink)),
+                    Text('EST. 2026', style: TextStyle(decoration: TextDecoration.none, fontFamily: 'Inter', fontSize: 7, letterSpacing: 2.2, color: ink)),
                     const SizedBox(height: 4),
-                    Text('Offday', style: TextStyle(fontFamily: 'Serif', fontSize: 34, color: ink, height: 1)),
+                    Text('Offday', style: TextStyle(decoration: TextDecoration.none, fontFamily: 'Serif', fontSize: 34, color: ink, height: 1)),
                     const SizedBox(height: 4),
-                    Text('MADE TO LAST', style: TextStyle(fontFamily: 'Inter', fontSize: 7, letterSpacing: 2.2, color: ink)),
+                    Text('MADE TO LAST', style: TextStyle(decoration: TextDecoration.none, fontFamily: 'Inter', fontSize: 7, letterSpacing: 2.2, color: ink)),
                   ]),
                 ),
               ),
@@ -182,9 +182,9 @@ class KraftTag extends StatelessWidget {
         ),
         const SizedBox(height: 3),
         const Text('OFFDAY',
-            style: TextStyle(fontFamily: 'Inter', fontSize: 4.2, letterSpacing: 0.9, color: Color(0xFF5E5340), fontWeight: FontWeight.w600)),
+            style: TextStyle(decoration: TextDecoration.none, fontFamily: 'Inter', fontSize: 4.2, letterSpacing: 0.9, color: Color(0xFF5E5340), fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
-        Text('\$$price', style: const TextStyle(fontFamily: 'Serif', fontSize: 12.5, color: Color(0xFF3A3226), height: 1)),
+        Text('\$$price', style: const TextStyle(decoration: TextDecoration.none, fontFamily: 'Serif', fontSize: 12.5, color: Color(0xFF3A3226), height: 1)),
       ]),
     );
   }
@@ -252,7 +252,7 @@ class HoodieArt extends StatelessWidget {
           ),
         ),
       fabric,
-      _Print(v, _fabric(to)),
+      _Print(v, dyeFrom != null && dyeProgress < 0.55 ? _fabric(dyeFrom) : _fabric(to)),
       Image.asset(_asset(v, 'hanger'), fit: BoxFit.fill, gaplessPlayback: true),
     ]);
     if (v == View.sideBack) layer = Transform.flip(flipX: true, child: layer);

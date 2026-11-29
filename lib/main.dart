@@ -128,7 +128,7 @@ Future<void> runDemo() async {
   await _wait(700);
   await _tap(const Offset(36, 32));
   rackKey.currentContext!.mounted ? Navigator.of(rackKey.currentContext!).pop() : null;
-  await _wait(800);
+  await _wait(700);
   rack.select(null);
-  await _wait(1800);
+  await _wait(1600);
 }

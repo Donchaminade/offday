@@ -59,12 +59,18 @@ class RackScreenState extends State<RackScreen> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  double _base = 0;
+
   void _wake() {
-    if (!_ticker.isActive) _ticker.start();
+    if (!_ticker.isActive) {
+      // A restarted ticker counts from zero again: keep one continuous clock.
+      _base = _now;
+      _ticker.start();
+    }
   }
 
   void _tick(Duration d) {
-    final now = d.inMicroseconds / 1e6;
+    final now = _base + d.inMicroseconds / 1e6;
     final dt = (now - _now).clamp(0.0, 0.05);
     _now = now;
     // Pendulum per piece, pushed by scroll speed.
@@ -344,7 +350,10 @@ class RackScreenState extends State<RackScreen> with TickerProviderStateMixin {
                 tag: 'hoodie-${pieces[i].number}',
                 flightShuttleBuilder: (ctx, anim, dir, from, to) => AnimatedBuilder(
                   animation: anim,
-                  builder: (c, _) => HoodieArt(piece: pieces[i], turn: 1, tagOpacity: (1 - anim.value * 2.5).clamp(0, 1)),
+                  builder: (c, _) => Material(
+                    type: MaterialType.transparency,
+                    child: HoodieArt(piece: pieces[i], turn: 1, tagOpacity: (1 - anim.value * 2.5).clamp(0, 1)),
+                  ),
                 ),
                 child: art,
               )
