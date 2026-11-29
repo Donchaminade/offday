@@ -203,7 +203,10 @@ class HoodieArt extends StatelessWidget {
     this.tagOpacity = 0,
     this.swing = 0,
     this.shadow = true,
+    this.dyeFade = false,
   });
+
+  final bool dyeFade;
 
   final Piece piece;
   final double turn;
@@ -221,7 +224,12 @@ class HoodieArt extends StatelessWidget {
     if (opacity <= 0.001) return const SizedBox.shrink();
     final to = dye;
     Widget fabric = _Fabric(v, _fabric(to), _strings(to));
-    if (dyeFrom != null && dyeProgress < 1) {
+    if (dyeFrom != null && dyeProgress < 1 && dyeFade) {
+      fabric = Stack(fit: StackFit.expand, children: [
+        _Fabric(v, _fabric(dyeFrom), _strings(dyeFrom)),
+        Opacity(opacity: dyeProgress.clamp(0.0, 1.0), child: fabric),
+      ]);
+    } else if (dyeFrom != null && dyeProgress < 1) {
       final p = Curves.easeInOutCubic.transform(dyeProgress.clamp(0.0, 1.0));
       fabric = Stack(fit: StackFit.expand, children: [
         ClipPath(clipper: DyeClipper(p, under: true), child: _Fabric(v, _fabric(dyeFrom), _strings(dyeFrom))),

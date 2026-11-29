@@ -8,6 +8,10 @@ import 'hoodie.dart';
 import 'sheets.dart';
 
 final productKey = GlobalKey<ProductPageState>();
+final railKey = GlobalKey();
+final sizeKey = GlobalKey();
+final addKey = GlobalKey();
+final artKey = GlobalKey();
 
 Route<void> productRoute(Piece p) => PageRouteBuilder<void>(
       opaque: false,
@@ -49,11 +53,8 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
       _dyeFrom = dye;
       dye = i;
     });
-    if (reduceMotion(context)) {
-      _dyeCtl.value = 1;
-    } else {
-      _dyeCtl.forward(from: 0);
-    }
+    _dyeCtl.duration = Duration(milliseconds: reduceMotion(context) ? 260 : 1050);
+    _dyeCtl.forward(from: 0);
   }
 
   void setSize(int i) => setState(() => size = i);
@@ -114,6 +115,7 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
                 width: boxW,
                 height: boxH,
                 child: GestureDetector(
+                  key: artKey,
                   onHorizontalDragUpdate: (d) {
                     _turnCtl.value = (_turnCtl.value - d.delta.dx / (boxW * 0.9)).clamp(1.0, 2.0);
                   },
@@ -131,6 +133,7 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
                       dye: dyes[dye],
                       dyeFrom: _dyeFrom == null ? null : dyes[_dyeFrom!],
                       dyeProgress: _dyeCtl.value,
+                      dyeFade: reduceMotion(context),
                     ),
                   ),
                 ),
@@ -139,7 +142,7 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
               Positioned(
                 right: 14,
                 top: lineY + boxH * 0.20,
-                child: fadeUp(0.45, _ColorRail(selected: dye, onPick: setDye)),
+                child: fadeUp(0.45, _ColorRail(key: railKey, selected: dye, onPick: setDye)),
               ),
               Positioned(
                 left: 0,
@@ -179,9 +182,9 @@ class ProductPageState extends State<ProductPage> with TickerProviderStateMixin 
                               style: sans(11, color: const Color(0xFF6D6963))),
                         ])),
                     const SizedBox(height: 10),
-                    fadeUp(0.6, _SizePicker(selected: size, onPick: setSize)),
+                    fadeUp(0.6, _SizePicker(key: sizeKey, selected: size, onPick: setSize)),
                     const SizedBox(height: 16),
-                    fadeUp(0.64, _AddButton(state: add, onTap: addToBag)),
+                    fadeUp(0.64, _AddButton(key: addKey, state: add, onTap: addToBag)),
                     const SizedBox(height: 18),
                     fadeUp(
                         0.68,
@@ -288,7 +291,7 @@ class _RoundButton extends StatelessWidget {
 }
 
 class _ColorRail extends StatelessWidget {
-  const _ColorRail({required this.selected, required this.onPick});
+  const _ColorRail({super.key, required this.selected, required this.onPick});
   final int selected;
   final ValueChanged<int> onPick;
   @override
@@ -354,7 +357,7 @@ class _Pager extends StatelessWidget {
 }
 
 class _SizePicker extends StatelessWidget {
-  const _SizePicker({required this.selected, required this.onPick});
+  const _SizePicker({super.key, required this.selected, required this.onPick});
   final int selected;
   final ValueChanged<int> onPick;
   @override
@@ -404,7 +407,7 @@ class _SizePicker extends StatelessWidget {
 }
 
 class _AddButton extends StatelessWidget {
-  const _AddButton({required this.state, required this.onTap});
+  const _AddButton({super.key, required this.state, required this.onTap});
   final AddState state;
   final VoidCallback onTap;
   @override

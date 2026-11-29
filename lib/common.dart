@@ -125,3 +125,55 @@ class _GlyphPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GlyphPainter o) => o.g != g || o.color != color;
 }
+
+/// Demo-only touch marker: (from, to). `to` set means a swipe.
+final touch = ValueNotifier<(Offset, Offset?)?>(null);
+
+class TouchLayer extends StatelessWidget {
+  const TouchLayer({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: ValueListenableBuilder<(Offset, Offset?)?>(
+        valueListenable: touch,
+        builder: (context, t, _) {
+          if (t == null) return const SizedBox.expand();
+          final (a, b) = t;
+          return TweenAnimationBuilder<double>(
+            key: ValueKey(t),
+            tween: Tween(begin: 0, end: 1),
+            duration: Duration(milliseconds: b == null ? 420 : 620),
+            curve: Curves.easeInOutCubic,
+            builder: (context, u, _) {
+              final pos = b == null ? a : Offset.lerp(a, b, u)!;
+              final s = b == null ? 0.7 + 0.3 * Curves.easeOutBack.transform(u) : 1.0;
+              final o = b == null ? (u < 0.75 ? 1.0 : (1 - u) / 0.25) : (u < 0.85 ? 1.0 : (1 - u) / 0.15);
+              return Stack(children: [
+                Positioned(
+                  left: pos.dx - 22,
+                  top: pos.dy - 22,
+                  child: Opacity(
+                    opacity: o.clamp(0.0, 1.0) * 0.9,
+                    child: Transform.scale(
+                      scale: s,
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0x55FFFFFF),
+                          border: Border.all(color: const Color(0x66000000), width: 1.2),
+                          boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 10)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ]);
+            },
+          );
+        },
+      ),
+    );
+  }
+}

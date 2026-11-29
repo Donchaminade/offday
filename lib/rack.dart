@@ -39,11 +39,17 @@ class RackScreenState extends State<RackScreen> with TickerProviderStateMixin {
   double _lastScroll = 0, _scrollVel = 0;
   bool _opening = false;
   Size _size = Size.zero;
+  double _lineY = 0, _boxH = 0;
+  Offset pieceCenter(int i) => Offset(screenX(i), _lineY + _boxH * (0.40 + 0.05 * turnOf(i)));
 
   @override
   void initState() {
     super.initState();
     _ticker = createTicker(_tick)..start();
+    // The rail settles with a light sway when the page opens.
+    for (var i = 0; i < pieces.length; i++) {
+      _swing[i] = (i.isEven ? 1 : -1) * (0.05 + 0.012 * (i % 3));
+    }
   }
 
   @override
@@ -176,6 +182,8 @@ class RackScreenState extends State<RackScreen> with TickerProviderStateMixin {
         final avail = h - lineY - bottomBlock - 24;
         final boxW = math.min(w * 0.68, avail / ((1 + kTurnGrow) * 0.93) * kArtAspect);
         final boxH = boxW / kArtAspect;
+        _lineY = lineY;
+        _boxH = boxH;
         final sel = selected;
         return Container(
           decoration: const BoxDecoration(
